@@ -1,13 +1,16 @@
 package br.com.ifba.usuario.service;
 
+import lombok.RequiredArgsConstructor;
+import lombok.NonNull;
 import br.com.ifba.usuario.entity.Tecnico;
 import br.com.ifba.usuario.repository.TecnicoRepository;
 import java.util.List;
 
 @org.springframework.stereotype.Service
+@RequiredArgsConstructor
 public class TecnicoService implements TecnicoIService {
+    @NonNull
     private final TecnicoRepository dao;
-    public TecnicoService(TecnicoRepository dao) { this.dao = java.util.Objects.requireNonNull(dao); }
     public void delete(Long id) { dao.deleteById(findById(id).getId()); }
     public Tecnico findById(Long id) { return dao.findById(id).orElseThrow(() -> new IllegalArgumentException("Registro não encontrado: " + id)); }
     public List<Tecnico> findAll() { return dao.findAll(); }

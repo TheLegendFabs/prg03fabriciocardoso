@@ -1,5 +1,8 @@
 package br.com.ifba.usuario.service;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import lombok.NonNull;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.repository.UsuarioRepository;
 import br.com.ifba.usuario.exception.PersistenciaUsuarioException;
@@ -9,18 +12,20 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class UsuarioService implements UsuarioIService {
+    @NonNull
     private final UsuarioRepository repository;
 
-    public UsuarioService(UsuarioRepository repository) {
-        this.repository = java.util.Objects.requireNonNull(repository);
-    }
 
     public void delete(Long id) {
         Usuario usuario = findById(id);
         try {
             repository.delete(usuario);
+            log.info("Usuário excluído: ID {}.", id);
         } catch (DataAccessException erro) {
+            log.error("Falha ao excluir usuário ({}).", erro.getClass().getSimpleName());
             throw new PersistenciaUsuarioException("Não foi possível excluir o usuário.", erro);
         }
     }
@@ -29,16 +34,23 @@ public class UsuarioService implements UsuarioIService {
         if (id == null) { throw new UsuarioNaoEncontradoException("null"); }
         try {
             return repository.findById(id)
-                    .orElseThrow(() -> new UsuarioNaoEncontradoException(String.valueOf(id)));
+                    .orElseThrow(() -> usuarioNaoEncontrado(id));
         } catch (DataAccessException erro) {
+            log.error("Falha ao consultar usuário ({}).", erro.getClass().getSimpleName());
             throw new PersistenciaUsuarioException("Não foi possível consultar o usuário.", erro);
         }
+    }
+
+    private UsuarioNaoEncontradoException usuarioNaoEncontrado(Long id) {
+        log.warn("Usuário não encontrado: ID {}.", id);
+        return new UsuarioNaoEncontradoException(String.valueOf(id));
     }
 
     public List<Usuario> findAll() {
         try {
             return repository.findAll();
         } catch (DataAccessException erro) {
+            log.error("Falha ao listar usuário ({}).", erro.getClass().getSimpleName());
             throw new PersistenciaUsuarioException("Não foi possível listar os usuários.", erro);
         }
     }
@@ -47,6 +59,7 @@ public class UsuarioService implements UsuarioIService {
         try {
             return repository.findByNomeContainingIgnoreCaseOrderByNomeAscIdAsc(nome == null ? "" : nome.trim());
         } catch (DataAccessException erro) {
+            log.error("Falha ao buscar usuário ({}).", erro.getClass().getSimpleName());
             throw new PersistenciaUsuarioException("Não foi possível buscar os usuários.", erro);
         }
     }
@@ -58,11 +71,14 @@ public class UsuarioService implements UsuarioIService {
         RegrasUsuario.validar(usuario, confirmacao);
         try {
             if (repository.existsByLogin(usuario.getLogin())) {
+                log.warn("Cadastro recusado: login já utilizado.");
                 throw new IllegalArgumentException("Já existe um usuário com esse login.");
             }
             usuario.protegerSenha();
             repository.saveAndFlush(usuario);
+            log.info("Usuário salvo: ID {}.", usuario.getId());
         } catch (DataAccessException erro) {
+            log.error("Falha ao salvar usuário ({}).", erro.getClass().getSimpleName());
             throw new PersistenciaUsuarioException("Não foi possível salvar o usuário.", erro);
         }
     }
@@ -79,11 +95,14 @@ public class UsuarioService implements UsuarioIService {
         RegrasUsuario.validar(usuario, confirmacao);
         try {
             if (repository.existsByLoginAndIdNot(usuario.getLogin(), usuario.getId())) {
+                log.warn("Alteração recusada: login já utilizado.");
                 throw new IllegalArgumentException("Já existe um usuário com esse login.");
             }
             usuario.protegerSenha();
             repository.saveAndFlush(usuario);
+            log.info("Usuário salvo: ID {}.", usuario.getId());
         } catch (DataAccessException erro) {
+            log.error("Falha ao alterar usuário ({}).", erro.getClass().getSimpleName());
             throw new PersistenciaUsuarioException("Não foi possível alterar o usuário.", erro);
         }
     }

@@ -5,3 +5,5 @@
 
 
 /prg03fabriciocardoso/src/main/resources/application-local.properties
+
+**/logs/
