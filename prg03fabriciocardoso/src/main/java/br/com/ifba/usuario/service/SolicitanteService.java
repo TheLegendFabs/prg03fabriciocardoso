@@ -16,6 +16,7 @@ public class SolicitanteService implements SolicitanteIService {
     public void update(Solicitante objeto) { update(objeto, objeto == null ? null : objeto.getSenha()); }
     public void save(Solicitante objeto, String confirmacao) {
         RegrasUsuario.validar(objeto, confirmacao);
+        objeto.protegerSenha();
         dao.saveAndFlush(objeto);
     }
     public void update(Solicitante objeto, String confirmacao) {
@@ -26,6 +27,7 @@ public class SolicitanteService implements SolicitanteIService {
         }
         findById(objeto.getId());
         RegrasUsuario.validar(objeto, confirmacao);
+        objeto.protegerSenha();
         dao.saveAndFlush(objeto);
     }
 }

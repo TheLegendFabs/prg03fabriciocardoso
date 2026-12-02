@@ -61,7 +61,9 @@ class UsuarioServiceTest {
         alterado.setSenha("");
         alterado.setNome("Maria Silva");
         service.update(alterado, "");
-        assertEquals("segura123", service.findById(original.getId()).getSenha());
+        assertEquals(original.getSenha(), service.findById(original.getId()).getSenha());
+        assertNotEquals("segura123", original.getSenha());
+        assertTrue(service.findById(original.getId()).autenticar("maria.login", "segura123"));
         assertEquals("Maria Silva", service.findById(original.getId()).getNome());
     }
 

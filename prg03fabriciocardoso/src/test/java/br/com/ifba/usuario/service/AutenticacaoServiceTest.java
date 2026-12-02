@@ -16,11 +16,12 @@ class AutenticacaoServiceTest {
     }
 
     @Test
-    void preservaComportamentoDoTecnico() {
+    void tecnicoUsaSomenteASenhaCadastrada() {
         Tecnico tecnico = new Tecnico();
         tecnico.setLogin("fabricio");
         tecnico.setSenha("123456");
-        assertTrue(service.autenticar(tecnico, "fabricio", "senha_mestre_ti"));
+        assertTrue(service.autenticar(tecnico, "fabricio", "123456"));
+        assertFalse(service.autenticar(tecnico, "fabricio", "senha_mestre_ti"));
         assertFalse(service.autenticar(tecnico, "outro", "senha_mestre_ti"));
     }
 }

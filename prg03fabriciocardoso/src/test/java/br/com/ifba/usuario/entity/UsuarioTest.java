@@ -86,7 +86,7 @@ public class UsuarioTest {
     }
 
     @Test
-    public void testAutenticarFormaTecnicoComSenhaMestre() {
+    public void testTecnicoRecusaSenhaMestre() {
         // Task 05: Tipo geral à esquerda, mas instanciando a classe filha
         Usuario objTecnico = new Tecnico();
         objTecnico.setLogin("fabricio.admin");
@@ -94,7 +94,8 @@ public class UsuarioTest {
 
         br.com.ifba.usuario.inteface.Autenticavel pessoaTecnica = objTecnico;
 
-        // Usa a segunda forma do método (Polimorfismo): Loga usando a senha mestre, ignorando a senha normal
-        assertTrue(pessoaTecnica.autenticar("fabricio.admin", "senha_mestre_ti"));
+        // O contrato também exige a senha cadastrada para a classe filha.
+        assertFalse(pessoaTecnica.autenticar("fabricio.admin", "senha_mestre_ti"));
+        assertTrue(pessoaTecnica.autenticar("fabricio.admin", "senha_normal_dele"));
     }
 }

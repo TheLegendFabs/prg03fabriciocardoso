@@ -11,10 +11,11 @@ package br.com.ifba.usuario.validar;
 public class ValidadorUsuario {
     
     public boolean camposObrigatoriosPreenchidos(String nome, String cpf, String login, String senha) {
-        if (nome.isEmpty() || cpf.isEmpty() || login.isEmpty() || senha.isEmpty()) {
-            return false;
-        }
-        return true;
+        return preenchido(nome) && preenchido(cpf) && preenchido(login) && preenchido(senha);
+    }
+
+    private boolean preenchido(String valor) {
+        return valor != null && !valor.isBlank();
     }
 
     // Método para testar se a senha tem o tamanho e os requisitos corretos

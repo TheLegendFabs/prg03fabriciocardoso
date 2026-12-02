@@ -1,6 +1,7 @@
 package br.com.ifba.usuario.entity;
 
 import br.com.ifba.usuario.inteface.Autenticavel;
+import br.com.ifba.usuario.seguranca.Senhas;
 import jakarta.persistence.*;
 import br.com.ifba.infrastructure.entity.PersistenceEntity;
 import java.time.LocalDateTime;
@@ -126,14 +127,18 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
         this.senha = senha;
     }
 
+    // O JPA também protege gravações feitas diretamente pelo repositório.
+    @PrePersist
+    @PreUpdate
+    public void protegerSenha() {
+        this.senha = Senhas.proteger(this.senha);
+    }
+
     @Override
     public boolean autenticar(String loginDigitado, String senhaDigitada) {
-        // Retorna true se o login e a senha coincidirem com this.login e this.senha
-        if (this.login != null && this.senha != null
-                && this.login.equals(loginDigitado) && this.senha.equals(senhaDigitada)) {
-            return true;
-        }
-        return false;
+        protegerSenha();
+        return this.login != null && this.login.equals(loginDigitado)
+                && Senhas.confere(senhaDigitada, this.senha);
     }
 
     // --- Novos Métodos (Atividade 11) ---

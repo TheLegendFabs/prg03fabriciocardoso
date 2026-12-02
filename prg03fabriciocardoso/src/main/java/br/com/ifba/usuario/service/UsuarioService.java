@@ -60,6 +60,7 @@ public class UsuarioService implements UsuarioIService {
             if (repository.existsByLogin(usuario.getLogin())) {
                 throw new IllegalArgumentException("Já existe um usuário com esse login.");
             }
+            usuario.protegerSenha();
             repository.saveAndFlush(usuario);
         } catch (DataAccessException erro) {
             throw new PersistenciaUsuarioException("Não foi possível salvar o usuário.", erro);
@@ -80,6 +81,7 @@ public class UsuarioService implements UsuarioIService {
             if (repository.existsByLoginAndIdNot(usuario.getLogin(), usuario.getId())) {
                 throw new IllegalArgumentException("Já existe um usuário com esse login.");
             }
+            usuario.protegerSenha();
             repository.saveAndFlush(usuario);
         } catch (DataAccessException erro) {
             throw new PersistenciaUsuarioException("Não foi possível alterar o usuário.", erro);
