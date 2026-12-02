@@ -39,4 +39,13 @@ public class ValidadorUsuarioTest {
         // Limite: Pelo menos um campo vazio tem que retornar FALSE
         assertFalse(validador.camposObrigatoriosPreenchidos("Fabricio", "", "admin", "123456"));
     }
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {0, 1, 2, 3})
+    void recusaCadaCampoNuloOuEmBranco(int indice) {
+        String[] campos = {"Fabricio", "123456789", "fabricio", "123456"};
+        campos[indice] = null;
+        assertFalse(validador.camposObrigatoriosPreenchidos(campos[0], campos[1], campos[2], campos[3]));
+        campos[indice] = "   ";
+        assertFalse(validador.camposObrigatoriosPreenchidos(campos[0], campos[1], campos[2], campos[3]));
+    }
 }

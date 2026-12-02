@@ -19,6 +19,10 @@ class UsuarioRepositoryIntegracaoTest {
         try {
             dao.saveAndFlush(usuario);
             assertNotNull(usuario.getId());
+            var salvo = dao.findById(usuario.getId()).orElseThrow();
+            assertNotEquals("teste123", salvo.getSenha());
+            assertTrue(salvo.autenticar(chave, "teste123"));
+            assertFalse(salvo.autenticar(chave, salvo.getSenha()));
             assertTrue(dao.findByNomeContainingIgnoreCaseOrderByNomeAscIdAsc(chave).stream().anyMatch(u -> u.getId().equals(usuario.getId())));
             Usuario editado = dao.findById(usuario.getId()).orElseThrow(() -> new UsuarioNaoEncontradoException("ausente"));
             editado.setNome("Editado % _ " + chave);

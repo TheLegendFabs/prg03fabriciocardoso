@@ -16,6 +16,7 @@ public class TecnicoService implements TecnicoIService {
     public void update(Tecnico objeto) { update(objeto, objeto == null ? null : objeto.getSenha()); }
     public void save(Tecnico objeto, String confirmacao) {
         RegrasUsuario.validar(objeto, confirmacao);
+        objeto.protegerSenha();
         dao.saveAndFlush(objeto);
     }
     public void update(Tecnico objeto, String confirmacao) {
@@ -26,6 +27,7 @@ public class TecnicoService implements TecnicoIService {
         }
         findById(objeto.getId());
         RegrasUsuario.validar(objeto, confirmacao);
+        objeto.protegerSenha();
         dao.saveAndFlush(objeto);
     }
 }
