@@ -1,0 +1,11 @@
+2026-12-02 17:42:51 DEBUG br.com.ifba.usuario.service.RegrasUsuario : Campos e confirmação de senha validados, sem registrar credenciais.
+2026-12-02 17:42:51 INFO  br.com.ifba.usuario.service.UsuarioService : Usuário salvo: ID 1.
+2026-12-02 17:42:51 DEBUG br.com.ifba.usuario.service.RegrasUsuario : Campos e confirmação de senha validados, sem registrar credenciais.
+2026-12-02 17:42:51 WARN  br.com.ifba.usuario.service.UsuarioService : Cadastro recusado: login já utilizado.
+2026-12-02 17:42:51 DEBUG br.com.ifba.usuario.service.RegrasUsuario : Campos e confirmação de senha validados, sem registrar credenciais.
+2026-12-02 17:42:51 ERROR br.com.ifba.usuario.service.UsuarioService : Falha ao alterar usuário (DataAccessResourceFailureException).
+2026-12-02 17:42:51 DEBUG br.com.ifba.usuario.service.RegrasUsuario : Campos e confirmação de senha validados, sem registrar credenciais.
+2026-12-02 17:42:51 ERROR br.com.ifba.usuario.service.UsuarioService : Falha ao salvar usuário (DataAccessResourceFailureException).
+2026-12-02 17:42:51 ERROR br.com.ifba.usuario.service.UsuarioService : Falha ao excluir usuário (DataAccessResourceFailureException).
+2026-12-02 17:42:51 DEBUG br.com.ifba.usuario.service.RegrasUsuario : Campos e confirmação de senha validados, sem registrar credenciais.
+2026-12-02 17:42:51 INFO  br.com.ifba.usuario.service.UsuarioService : Usuário salvo: ID 1.

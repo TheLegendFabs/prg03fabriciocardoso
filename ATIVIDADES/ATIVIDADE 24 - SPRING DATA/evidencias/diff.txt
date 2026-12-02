@@ -1,0 +1,24 @@
+ .gitignore                                         |   2 +
+ prg03fabriciocardoso/pom.xml                       |  26 ++++
+ .../main/java/br/com/ifba/ProjetoApplication.java  |   3 +
+ .../infrastructure/entity/PersistenceEntity.java   |   4 +-
+ .../java/br/com/ifba/login/view/LoginView.java     |   5 +-
+ .../com/ifba/login/view/TelaCadastroUsuario.java   |   5 +-
+ .../ifba/usuario/controller/PerfilController.java  |   5 +-
+ .../usuario/controller/SolicitanteController.java  |   5 +-
+ .../ifba/usuario/controller/TecnicoController.java |   5 +-
+ .../ifba/usuario/controller/UsuarioController.java |   5 +-
+ .../java/br/com/ifba/usuario/entity/Perfil.java    |  39 ++----
+ .../br/com/ifba/usuario/entity/Solicitante.java    |   6 +
+ .../java/br/com/ifba/usuario/entity/Tecnico.java   |   6 +
+ .../java/br/com/ifba/usuario/entity/Usuario.java   | 149 ++++-----------------
+ .../ifba/usuario/service/AutenticacaoService.java  |   3 +
+ .../br/com/ifba/usuario/service/PerfilService.java |   5 +-
+ .../br/com/ifba/usuario/service/RegrasUsuario.java |   7 +
+ .../ifba/usuario/service/SolicitanteService.java   |   5 +-
+ .../com/ifba/usuario/service/TecnicoService.java   |   5 +-
+ .../com/ifba/usuario/service/UsuarioService.java   |  27 +++-
+ .../com/ifba/usuario/view/TelaCadastroUsuario.java |   5 +-
+ .../com/ifba/usuario/view/TelaEdicaoUsuario.java   |   5 +-
+ .../src/main/resources/application.properties      |  10 ++
+ 23 files changed, 167 insertions(+), 170 deletions(-)
