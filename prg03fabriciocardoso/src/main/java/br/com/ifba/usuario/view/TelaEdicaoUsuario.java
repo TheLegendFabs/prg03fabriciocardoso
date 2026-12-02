@@ -4,6 +4,7 @@
  */
 package br.com.ifba.usuario.view;
 
+import lombok.extern.slf4j.Slf4j;
 import br.com.ifba.usuario.controller.UsuarioIController;
 
 import br.com.ifba.infrastructure.exception.DaoException;
@@ -17,12 +18,12 @@ import br.com.ifba.usuario.entity.Usuario;
  */
 @org.springframework.stereotype.Component
 @org.springframework.context.annotation.Scope("prototype")
+@Slf4j
 public class TelaEdicaoUsuario extends javax.swing.JFrame {
     private final UsuarioIController controller;
     private Runnable aoSalvar = () -> {};
     private Usuario usuario;
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaEdicaoUsuario.class.getName());
 
     /**
      * Creates new form TelaEdicaoUsuario
@@ -275,7 +276,7 @@ public class TelaEdicaoUsuario extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            log.error("Falha ao configurar a aparência da tela ({}).", ex.getClass().getSimpleName());
         }
         //</editor-fold>
 

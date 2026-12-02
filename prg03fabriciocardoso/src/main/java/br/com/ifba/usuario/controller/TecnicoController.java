@@ -1,12 +1,15 @@
 package br.com.ifba.usuario.controller;
 
+import lombok.RequiredArgsConstructor;
+import lombok.NonNull;
 import br.com.ifba.usuario.entity.Tecnico;
 import br.com.ifba.usuario.service.TecnicoIService;
 import java.util.List;
 
+@RequiredArgsConstructor
 public class TecnicoController implements TecnicoIController {
+    @NonNull
     private final TecnicoIService service;
-    public TecnicoController(TecnicoIService service) { this.service = java.util.Objects.requireNonNull(service); }
     public void save(Tecnico objeto) { service.save(objeto); }
     public void update(Tecnico objeto) { service.update(objeto); }
     public void delete(Long id) { service.delete(id); }

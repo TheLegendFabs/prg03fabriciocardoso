@@ -1,13 +1,16 @@
 package br.com.ifba.usuario.service;
 
+import lombok.RequiredArgsConstructor;
+import lombok.NonNull;
 import br.com.ifba.usuario.entity.Perfil;
 import br.com.ifba.usuario.repository.PerfilRepository;
 import java.util.List;
 
 @org.springframework.stereotype.Service
+@RequiredArgsConstructor
 public class PerfilService implements PerfilIService {
+    @NonNull
     private final PerfilRepository dao;
-    public PerfilService(PerfilRepository dao) { this.dao = java.util.Objects.requireNonNull(dao); }
     public void delete(Long id) { dao.deleteById(findById(id).getId()); }
     public Perfil findById(Long id) { return dao.findById(id).orElseThrow(() -> new IllegalArgumentException("Registro não encontrado: " + id)); }
     public List<Perfil> findAll() { return dao.findAll(); }

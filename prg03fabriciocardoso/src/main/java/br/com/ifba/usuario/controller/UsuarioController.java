@@ -1,13 +1,16 @@
 package br.com.ifba.usuario.controller;
 
+import lombok.RequiredArgsConstructor;
+import lombok.NonNull;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.service.UsuarioIService;
 import java.util.List;
 
 @org.springframework.stereotype.Controller
+@RequiredArgsConstructor
 public class UsuarioController implements UsuarioIController {
+    @NonNull
     private final UsuarioIService service;
-    public UsuarioController(UsuarioIService service) { this.service = java.util.Objects.requireNonNull(service); }
     public void save(Usuario objeto) { service.save(objeto); }
     public void update(Usuario objeto) { service.update(objeto); }
     public void delete(Long id) { service.delete(id); }
