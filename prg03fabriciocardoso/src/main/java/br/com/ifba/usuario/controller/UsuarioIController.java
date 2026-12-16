@@ -10,6 +10,9 @@ public interface UsuarioIController {
     Usuario findById(Long id);
     List<Usuario> findAll();
     List<Usuario> findByNome(String nome);
+    List<br.com.ifba.setor.entity.Setor> listarSetores();
+    List<br.com.ifba.usuario.entity.Perfil> listarPerfis();
+    void atualizarAcesso(Long usuarioId, Long setorId, Long perfilId);
     void save(Usuario objeto, String confirmacao);
     void update(Usuario objeto, String confirmacao);
 }

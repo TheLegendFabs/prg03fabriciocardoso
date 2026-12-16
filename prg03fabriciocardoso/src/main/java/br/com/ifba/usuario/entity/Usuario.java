@@ -3,6 +3,7 @@ package br.com.ifba.usuario.entity;
 import br.com.ifba.usuario.inteface.Autenticavel;
 import br.com.ifba.usuario.seguranca.Senhas;
 import br.com.ifba.infrastructure.entity.PersistenceEntity;
+import br.com.ifba.setor.entity.Setor;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -20,7 +21,7 @@ import lombok.ToString;
 @DiscriminatorColumn(name = "tipo_usuario")
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(exclude = {"senha", "perfis", "perfilAtivo"})
+@ToString(exclude = {"senha", "perfis", "perfilAtivo", "setor"})
 @EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
 public class Usuario extends PersistenceEntity implements Autenticavel {
     @Getter @Setter
@@ -57,6 +58,11 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
     @JoinColumn(name = "perfil_ativo_id")
     private Perfil perfilAtivo;
 
+    @Getter @Setter
+    @ManyToOne
+    @JoinColumn(name = "setor_id")
+    private Setor setor;
+
     @ManyToMany
     @JoinTable(name = "usuario_perfis",
             joinColumns = @JoinColumn(name = "usuario_id"),
@@ -84,7 +90,10 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
     }
 
     public void adicionarPerfil(Perfil perfil) {
-        this.perfis.add(perfil);
+        if (perfil == null) return;
+        boolean jaAdicionado = this.perfis.stream().anyMatch(atual ->
+                atual.getId() != null && atual.getId().equals(perfil.getId()));
+        if (!jaAdicionado) this.perfis.add(perfil);
     }
 
     public int getQuantidadePerfis() {

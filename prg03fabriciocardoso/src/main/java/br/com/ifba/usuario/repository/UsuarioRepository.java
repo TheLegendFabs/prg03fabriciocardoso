@@ -14,11 +14,13 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     boolean existsByLoginAndIdNot(String login, Long id);
 
     @Override
-    @EntityGraph(attributePaths = "perfis")
+    @EntityGraph(attributePaths = {"perfis", "perfilAtivo", "setor"})
     Optional<Usuario> findById(Long id);
 
+    @EntityGraph(attributePaths = {"perfis", "perfilAtivo", "setor"})
     List<Usuario> findByNomeContainingIgnoreCaseOrderByNomeAscIdAsc(String nome);
 
+    @EntityGraph(attributePaths = {"perfis", "perfilAtivo", "setor"})
     @Query("select u from Usuario u where u.status = :status and lower(u.nome) like lower(concat('%', :nome, '%')) order by u.nome, u.id")
     List<Usuario> buscarPorStatusENome(@Param("status") Status status, @Param("nome") String nome);
 }

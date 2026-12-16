@@ -5,6 +5,11 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.NonNull;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.repository.UsuarioRepository;
+import br.com.ifba.usuario.repository.PerfilRepository;
+import br.com.ifba.setor.repository.SetorRepository;
+import br.com.ifba.usuario.entity.Perfil;
+import br.com.ifba.setor.entity.Setor;
+import org.springframework.transaction.annotation.Transactional;
 import br.com.ifba.usuario.exception.PersistenciaUsuarioException;
 import br.com.ifba.usuario.exception.UsuarioNaoEncontradoException;
 import java.util.List;
@@ -17,8 +22,30 @@ import org.springframework.stereotype.Service;
 public class UsuarioService implements UsuarioIService {
     @NonNull
     private final UsuarioRepository repository;
+    private final PerfilRepository perfilRepository;
+    private final SetorRepository setorRepository;
 
 
+    public List<Setor> listarSetores() {
+        return setorRepository.findByAtivoTrueOrderByNome();
+    }
+
+    public List<Perfil> listarPerfis() {
+        return perfilRepository.findAll();
+    }
+
+    @Transactional
+    public void atualizarAcesso(Long usuarioId, Long setorId, Long perfilId) {
+        Usuario usuario = findById(usuarioId);
+        Setor setor = setorRepository.findById(setorId)
+                .orElseThrow(() -> new IllegalArgumentException("Selecione um setor."));
+        Perfil perfil = perfilRepository.findById(perfilId)
+                .orElseThrow(() -> new IllegalArgumentException("Selecione um perfil."));
+        usuario.setSetor(setor);
+        usuario.setPerfilAtivo(perfil);
+        usuario.adicionarPerfil(perfil);
+        repository.saveAndFlush(usuario);
+    }
     public void delete(Long id) {
         Usuario usuario = findById(id);
         try {

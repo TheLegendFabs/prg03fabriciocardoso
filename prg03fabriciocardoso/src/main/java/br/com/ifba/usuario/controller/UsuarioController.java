@@ -17,6 +17,9 @@ public class UsuarioController implements UsuarioIController {
     public Usuario findById(Long id) { return service.findById(id); }
     public List<Usuario> findAll() { return service.findAll(); }
     public List<Usuario> findByNome(String nome) { return service.findByNome(nome); }
+    public List<br.com.ifba.setor.entity.Setor> listarSetores() { return service.listarSetores(); }
+    public List<br.com.ifba.usuario.entity.Perfil> listarPerfis() { return service.listarPerfis(); }
+    public void atualizarAcesso(Long usuarioId, Long setorId, Long perfilId) { service.atualizarAcesso(usuarioId, setorId, perfilId); }
     public void save(Usuario objeto, String confirmacao) { service.save(objeto, confirmacao); }
     public void update(Usuario objeto, String confirmacao) { service.update(objeto, confirmacao); }
 }
