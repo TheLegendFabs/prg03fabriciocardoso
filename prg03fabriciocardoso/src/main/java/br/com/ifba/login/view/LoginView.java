@@ -5,20 +5,30 @@
 package br.com.ifba.login.view;
 
 import lombok.extern.slf4j.Slf4j;
+import javax.swing.*;
 import br.com.ifba.usuario.entity.Usuario;
+import br.com.ifba.usuario.controller.UsuarioIController;
+import br.com.ifba.chamado.view.TelaGestaoChamados;
+import org.springframework.context.ApplicationContext;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
 
 /**
  *
  * @author Alfa
  */
 @Slf4j
+@Component
+@Scope("prototype")
 public class LoginView extends javax.swing.JFrame {
-    
+    private final UsuarioIController controller;
+    private final ApplicationContext context;
 
-    /**
-     * Creates new form LoginView
-     */
-    public LoginView() {
+    @Autowired
+    public LoginView(UsuarioIController controller, ApplicationContext context) {
+        this.controller = controller;
+        this.context = context;
         initComponents();
         setLocationRelativeTo(null);
     }
@@ -92,7 +102,7 @@ public class LoginView extends javax.swing.JFrame {
         jLabel5.setBackground(new java.awt.Color(102, 102, 102));
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(51, 51, 51));
-        jLabel5.setText("<html><center>Não tenho conta?<br><font color='blue'><u>Cadastre-se</u></font></center></html>");
+        jLabel5.setText("<html><center>Primeiro acesso?<br><font color='blue'><u>Cadastrar administrador</u></font></center></html>");
         jLabel5.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel5MouseClicked(evt);
@@ -164,60 +174,60 @@ public class LoginView extends javax.swing.JFrame {
         // DO add your handling code here:
     }//GEN-LAST:event_txtLoginActionPerformed
 
-    private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
-       //instacia o objeto(só para o teste funcionar)
-        Usuario usuario = new Usuario();
-        usuario.setLogin("admin");
-        usuario.setSenha("123");
-
-        //Captura o que foi digitado
-        String loginDigitado = txtLogin.getText();
-        String senhaDigitada = new String(txtPassWrd.getPassword());
-
-        //Chama o método da interface e exibe o JOptionPane
-        if (usuario.autenticar(loginDigitado, senhaDigitada)) {
-            javax.swing.JOptionPane.showMessageDialog(null, "Acesso Liberado!");
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(null, "Acesso Negado!");
+    private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {
+        try {
+            Usuario usuario = controller.autenticar(
+                    txtLogin.getText().trim(),
+                    new String(txtPassWrd.getPassword()));
+            TelaGestaoChamados tela = context.getBean(TelaGestaoChamados.class);
+            tela.configurarUsuario(usuario);
+            tela.setVisible(true);
+            dispose();
+        } catch (IllegalArgumentException erro) {
+            lblResult.setText(erro.getMessage());
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Acesso não autorizado", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnEnterActionPerformed
 
-    private void jLabel5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel5MouseClicked
-// Instancia a nova tela (o nome deve ser exatamente igual ao arquivo JFrame que você criar)
-        TelaCadastroUsuario telaCadastro = new TelaCadastroUsuario();
+    private void jLabel5MouseClicked(java.awt.event.MouseEvent evt) {
+        if (controller.existeAdministrador()) {
+            JOptionPane.showMessageDialog(this, "O administrador já foi cadastrado. Entre com sua conta.");
+            return;
+        }
 
-        // Abre a tela de cadastro
-        telaCadastro.setVisible(true);
+        JTextField nome = new JTextField();
+        JTextField cpf = new JTextField();
+        JTextField login = new JTextField();
+        JPasswordField senha = new JPasswordField();
+        JPasswordField confirmar = new JPasswordField();
+        JPanel painel = new JPanel(new java.awt.GridLayout(0, 2, 8, 8));
+        painel.add(new JLabel("Nome:")); painel.add(nome);
+        painel.add(new JLabel("CPF:")); painel.add(cpf);
+        painel.add(new JLabel("Login:")); painel.add(login);
+        painel.add(new JLabel("Senha (mínimo 6 caracteres):")); painel.add(senha);
+        painel.add(new JLabel("Confirmar senha:")); painel.add(confirmar);
 
-        // Fecha a janela de login atual para não acumular telas abertas
-        this.dispose();        // TODO add your handling code here:
+        int opcao = JOptionPane.showConfirmDialog(this, painel, "Primeiro acesso", JOptionPane.OK_CANCEL_OPTION);
+        if (opcao != JOptionPane.OK_OPTION) return;
+        try {
+            Usuario administrador = new Usuario();
+            administrador.setNome(nome.getText().trim());
+            administrador.setCpf(cpf.getText().trim());
+            administrador.setLogin(login.getText().trim());
+            administrador.setSenha(new String(senha.getPassword()));
+            controller.criarPrimeiroAdministrador(administrador, new String(confirmar.getPassword()));
+            JOptionPane.showMessageDialog(this, "Administrador cadastrado. Agora faça login.");
+        } catch (IllegalArgumentException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Cadastro não concluído", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jLabel5MouseClicked
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            log.error("Falha ao configurar a aparência da tela ({}).", ex.getClass().getSimpleName());
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new LoginView().setVisible(true));
+        br.com.ifba.Aplicacao.main(args);
     }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEnter;
     private javax.swing.JLabel jLabel1;

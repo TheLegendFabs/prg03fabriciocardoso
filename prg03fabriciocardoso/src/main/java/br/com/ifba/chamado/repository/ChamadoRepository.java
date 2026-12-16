@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
     @EntityGraph(attributePaths = {"solicitante", "tecnico", "setor", "categoria", "prioridade", "status"})
     List<Chamado> findAllByOrderByDataAberturaDesc();
+    @EntityGraph(attributePaths = {"solicitante", "tecnico", "setor", "categoria", "prioridade", "status"})
+    List<Chamado> findBySolicitanteIdOrderByDataAberturaDesc(Long solicitanteId);
 }

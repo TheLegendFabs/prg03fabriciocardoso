@@ -12,6 +12,9 @@ import org.springframework.data.repository.query.Param;
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     boolean existsByLogin(String login);
     boolean existsByLoginAndIdNot(String login, Long id);
+    boolean existsByPerfilAtivoNomeIgnoreCase(String nome);
+    @EntityGraph(attributePaths = {"perfis", "perfilAtivo", "setor"})
+    java.util.Optional<Usuario> findByLogin(String login);
 
     @Override
     @EntityGraph(attributePaths = {"perfis", "perfilAtivo", "setor"})

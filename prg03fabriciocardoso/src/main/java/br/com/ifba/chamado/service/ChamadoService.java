@@ -29,6 +29,11 @@ public class ChamadoService {
     }
 
     @Transactional(readOnly = true)
+    public List<Chamado> listarDoSolicitante(Long id) {
+        return chamados.findBySolicitanteIdOrderByDataAberturaDesc(id);
+    }
+
+    @Transactional(readOnly = true)
     public List<Usuario> listarUsuariosAtivos() {
         return usuarios.buscarPorStatusENome(Status.ATIVO, "");
     }
@@ -43,7 +48,7 @@ public class ChamadoService {
     public List<PrioridadeChamado> listarPrioridades() { return prioridades.findByAtivoTrueOrderById(); }
 
     @Transactional
-    public Chamado abrir(Long solicitanteId, Long setorId, Long categoriaId, Long prioridadeId,
+    public Chamado abrir(Long solicitanteId, Long categoriaId, Long prioridadeId,
                          String titulo, String descricao) {
         if (titulo == null || titulo.isBlank() || titulo.length() > 120) {
             throw new IllegalArgumentException("Informe um título com até 120 caracteres.");
@@ -56,11 +61,10 @@ public class ChamadoService {
         Usuario solicitante = usuarioAtivo(solicitanteId);
         exigirPerfil(solicitante, "SOLICITANTE");
         chamado.setSolicitante(solicitante);
-        Setor setorSelecionado = setores.findById(setorId).orElseThrow(() -> new IllegalArgumentException("Selecione um setor."));
-        if (solicitante.getSetor() == null || !solicitante.getSetor().getId().equals(setorSelecionado.getId())) {
-            throw new IllegalArgumentException("O setor selecionado precisa ser o setor do solicitante.");
+        if (solicitante.getSetor() == null) {
+            throw new IllegalArgumentException("Peça ao administrador para vincular um setor ao seu usuário.");
         }
-        chamado.setSetor(setorSelecionado);
+        chamado.setSetor(solicitante.getSetor());
         chamado.setCategoria(categorias.findById(categoriaId).orElseThrow(() -> new IllegalArgumentException("Selecione uma categoria.")));
         chamado.setPrioridade(prioridades.findById(prioridadeId).orElseThrow(() -> new IllegalArgumentException("Selecione a prioridade.")));
         chamado.setStatus(statusChamado.findByNome("ABERTO").orElseThrow(() -> new IllegalStateException("Status inicial não cadastrado.")));
@@ -128,4 +132,3 @@ public class ChamadoService {
         return usuario;
     }
 }
-

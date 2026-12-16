@@ -13,6 +13,9 @@ public interface UsuarioIService {
     List<br.com.ifba.setor.entity.Setor> listarSetores();
     List<br.com.ifba.usuario.entity.Perfil> listarPerfis();
     void atualizarAcesso(Long usuarioId, Long setorId, Long perfilId);
+    Usuario autenticar(String login, String senha);
+    boolean existeAdministrador();
+    void criarPrimeiroAdministrador(Usuario usuario, String confirmacao);
     void save(Usuario objeto, String confirmacao);
     void update(Usuario objeto, String confirmacao);
 }

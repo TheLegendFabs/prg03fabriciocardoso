@@ -50,9 +50,14 @@ CREATE TABLE observacoes_chamado (
     usuario_id BIGINT NOT NULL REFERENCES usuarios(id)
 );
 
-INSERT INTO perfis (nome, descricao) VALUES
-    ('ADMINISTRADOR', 'Gerencia usuários e chamados'),
-    ('SOLICITANTE', 'Abre e acompanha chamados'),
-    ('TECNICO', 'Atende e atualiza chamados')
-ON CONFLICT (nome) DO NOTHING;
+INSERT INTO perfis (nome, descricao)
+SELECT 'ADMINISTRADOR', 'Gerencia usuários e chamados'
+WHERE NOT EXISTS (SELECT 1 FROM perfis WHERE upper(nome) = 'ADMINISTRADOR');
 
+INSERT INTO perfis (nome, descricao)
+SELECT 'SOLICITANTE', 'Abre e acompanha chamados'
+WHERE NOT EXISTS (SELECT 1 FROM perfis WHERE upper(nome) = 'SOLICITANTE');
+
+INSERT INTO perfis (nome, descricao)
+SELECT 'TECNICO', 'Atende e atualiza chamados'
+WHERE NOT EXISTS (SELECT 1 FROM perfis WHERE upper(nome) = 'TECNICO');

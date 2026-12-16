@@ -14,13 +14,14 @@ public class ChamadoController {
     private final ChamadoService service;
 
     public List<Chamado> listar() { return service.listar(); }
+    public List<Chamado> listarDoSolicitante(Long id) { return service.listarDoSolicitante(id); }
     public List<Usuario> listarUsuariosAtivos() { return service.listarUsuariosAtivos(); }
     public List<Setor> listarSetores() { return service.listarSetores(); }
     public List<CategoriaChamado> listarCategorias() { return service.listarCategorias(); }
     public List<PrioridadeChamado> listarPrioridades() { return service.listarPrioridades(); }
     public List<ObservacaoChamado> listarObservacoes(Long id) { return service.listarObservacoes(id); }
-    public Chamado abrir(Long usuario, Long setor, Long categoria, Long prioridade, String titulo, String descricao) {
-        return service.abrir(usuario, setor, categoria, prioridade, titulo, descricao);
+    public Chamado abrir(Long usuario, Long categoria, Long prioridade, String titulo, String descricao) {
+        return service.abrir(usuario, categoria, prioridade, titulo, descricao);
     }
     public void atualizarStatus(Long chamado, Long usuario, String status, String parecer) {
         service.atualizarStatus(chamado, usuario, status, parecer);
