@@ -46,7 +46,6 @@ public class LoginView extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         txtLogin = new javax.swing.JTextField();
         btnEnter = new javax.swing.JButton();
-        lblResult = new javax.swing.JLabel();
         txtPassWrd = new javax.swing.JPasswordField();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -79,13 +78,6 @@ public class LoginView extends javax.swing.JFrame {
         btnEnter.setBorderPainted(false);
         btnEnter.addActionListener(this::btnEnterActionPerformed);
 
-        lblResult.setBackground(new java.awt.Color(153, 153, 153));
-        lblResult.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblResult.setForeground(new java.awt.Color(51, 51, 51));
-        lblResult.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblResult.setBorder(javax.swing.BorderFactory.createCompoundBorder(null, javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102))));
-        lblResult.setOpaque(true);
-
         txtPassWrd.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         txtPassWrd.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPassWrd.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102), 2));
@@ -99,7 +91,10 @@ public class LoginView extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(51, 51, 51));
         jLabel4.setText("Sistema de Chamados");
 
-        jLabel5.setVisible(false);
+        jLabel5.setBackground(new java.awt.Color(102, 102, 102));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(51, 51, 51));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -120,13 +115,10 @@ public class LoginView extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(242, 242, 242)
                         .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(188, 188, 188)
-                        .addComponent(lblResult, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                             .addGap(234, 234, 234)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel5))
                         .addGroup(layout.createSequentialGroup()
                             .addGap(110, 110, 110)
                             .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -152,10 +144,8 @@ public class LoginView extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
-                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(32, 32, 32)
-                .addComponent(lblResult, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(10, Short.MAX_VALUE))
+                .addComponent(jLabel5)
+                .addContainerGap(97, Short.MAX_VALUE))
         );
 
         pack();
@@ -175,10 +165,9 @@ public class LoginView extends javax.swing.JFrame {
             tela.setVisible(true);
             dispose();
         } catch (IllegalArgumentException erro) {
-            lblResult.setText(erro.getMessage());
             JOptionPane.showMessageDialog(this, erro.getMessage(), "Acesso não autorizado", JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_btnEnterActionPerformed
+    }
     /**
      * @param args the command line arguments
      */
@@ -192,7 +181,6 @@ public class LoginView extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel lblResult;
     private javax.swing.JTextField txtLogin;
     private javax.swing.JPasswordField txtPassWrd;
     // End of variables declaration//GEN-END:variables

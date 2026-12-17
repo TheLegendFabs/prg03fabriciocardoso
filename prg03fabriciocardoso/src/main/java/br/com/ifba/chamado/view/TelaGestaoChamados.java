@@ -221,8 +221,8 @@ public class TelaGestaoChamados extends javax.swing.JFrame {
         int linha = tabelaChamados.getSelectedRow();
         if (linha < 0) return;
         String atual = String.valueOf(tabelaChamados.getValueAt(linha, 4));
-        if (atual.equals("ABERTO")) comboStatus.addItem("EM_ANDAMENTO");
-        if (atual.equals("EM_ANDAMENTO")) comboStatus.addItem("RESOLVIDO");
+        if (atual.equals("ABERTO")) comboStatus.addItem("Em andamento");
+        if (atual.equals("EM_ANDAMENTO")) comboStatus.addItem("Resolvido");
     }
 
     private void salvarAtualizacao() {
@@ -233,7 +233,7 @@ public class TelaGestaoChamados extends javax.swing.JFrame {
             if (novoStatus == null && texto.isBlank()) {
                 throw new IllegalArgumentException("Escolha um status ou escreva uma observação.");
             }
-            if (novoStatus != null) controller.atualizarStatus(chamadoId, usuarioLogado.getId(), novoStatus);
+            if (novoStatus != null) controller.atualizarStatus(chamadoId, usuarioLogado.getId(), novoStatus.toUpperCase(java.util.Locale.ROOT).replace(" ", "_"));
             if (!texto.isBlank()) controller.adicionarObservacao(chamadoId, usuarioLogado.getId(), texto);
             campoObservacao.setText("");
             atualizarFila();
