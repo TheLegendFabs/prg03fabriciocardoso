@@ -1,6 +1,7 @@
 package br.com.ifba.usuario.service;
 
 import br.com.ifba.usuario.entity.Usuario;
+import br.com.ifba.usuario.entity.Perfil;
 import br.com.ifba.usuario.repository.UsuarioRepository;
 import br.com.ifba.usuario.repository.PerfilRepository;
 import br.com.ifba.setor.repository.SetorRepository;
@@ -14,7 +15,8 @@ import static org.mockito.ArgumentMatchers.*;
 
 class PersistenciaUsuarioTest {
     private final UsuarioRepository repository = mock(UsuarioRepository.class);
-    private final UsuarioService service = new UsuarioService(repository, mock(PerfilRepository.class), mock(SetorRepository.class));
+    private final PerfilRepository perfis = FakeDao.perfilRepositoryComSolicitante();
+    private final UsuarioService service = new UsuarioService(repository, perfis, mock(SetorRepository.class));
     private Usuario usuario() {
         Usuario usuario = new Usuario("Maria", "maria", "segura123");
         usuario.setCpf("12345678901");

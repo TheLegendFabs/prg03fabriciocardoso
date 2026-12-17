@@ -11,7 +11,7 @@ class LoginDuplicadoTest {
     @Test
     void recusaLoginJaCadastradoSemGravarOutroUsuario() {
         FakeDao dados = new FakeDao();
-        UsuarioService service = new UsuarioService(dados.repository, mock(PerfilRepository.class), mock(SetorRepository.class));
+        UsuarioService service = new UsuarioService(dados.repository, dados.perfilRepository, mock(SetorRepository.class));
         Usuario primeiro = new Usuario("Maria", "maria", "segura123"); primeiro.setCpf("12345678901");
         service.save(primeiro);
         Usuario segundo = new Usuario("Outra Maria", "maria", "segura123"); segundo.setCpf("22222222222");

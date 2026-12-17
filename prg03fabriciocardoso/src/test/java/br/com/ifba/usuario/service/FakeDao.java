@@ -1,7 +1,9 @@
 package br.com.ifba.usuario.service;
 
 import br.com.ifba.usuario.entity.Usuario;
+import br.com.ifba.usuario.entity.Perfil;
 import br.com.ifba.usuario.repository.UsuarioRepository;
+import br.com.ifba.usuario.repository.PerfilRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -11,6 +13,7 @@ import static org.mockito.ArgumentMatchers.*;
 
 class FakeDao {
     final UsuarioRepository repository = mock(UsuarioRepository.class);
+    final PerfilRepository perfilRepository = perfilRepositoryComSolicitante();
     private final List<Usuario> usuarios = new ArrayList<>();
     private long sequencia;
 
@@ -33,6 +36,13 @@ class FakeDao {
         });
         doAnswer(invocacao -> { usuarios.remove(invocacao.getArgument(0)); return null; })
                 .when(repository).delete(any(Usuario.class));
+    }
+
+    static PerfilRepository perfilRepositoryComSolicitante() {
+        PerfilRepository perfis = mock(PerfilRepository.class);
+        when(perfis.findByNomeContainingIgnoreCaseOrderByNomeAscIdAsc(anyString()))
+                .thenReturn(List.of(new Perfil("SOLICITANTE", "Perfil de solicitante")));
+        return perfis;
     }
 
     List<Usuario> findAll() { return new ArrayList<>(usuarios); }
