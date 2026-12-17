@@ -6,26 +6,9 @@ import br.com.ifba.chamado.entity.ObservacaoChamado;
 import br.com.ifba.login.view.LoginView;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.view.TelaListagemUsuario;
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.GridLayout;
 import java.time.format.DateTimeFormatter;
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
-import javax.swing.WindowConstants;
 import javax.swing.table.DefaultTableModel;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationContext;
@@ -35,150 +18,167 @@ import org.springframework.stereotype.Component;
 @Component
 @Scope("prototype")
 @Slf4j
-public class TelaGestaoChamados extends JFrame {
+public class TelaGestaoChamados extends javax.swing.JFrame {
     private final ChamadoController controller;
     private final ApplicationContext context;
-    private final JTextField titulo = new JTextField();
-    private final JTextArea descricao = new JTextArea(7, 40);
-    private final JComboBox<String> status = new JComboBox<>();
-    private final JTextArea observacao = new JTextArea(3, 30);
-    private final javax.swing.JTable tabela = new javax.swing.JTable();
     private Usuario usuarioLogado;
-    private JTabbedPane abas;
-    private JPanel painelAbertura;
-    private JPanel painelFila;
-    private JPanel painelAtendimento;
-    private final JLabel tituloFila = new JLabel("Chamados");
-    private final JButton btnUsuarios = new JButton("Gerenciar usuários");
 
     public TelaGestaoChamados(ChamadoController controller, ApplicationContext context) {
         this.controller = controller;
         this.context = context;
-        setTitle("Gestão de Chamados");
-        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        setSize(900, 650);
+        initComponents();
         setLocationRelativeTo(null);
-        montarTela();
     }
 
-    private void montarTela() {
-        JLabel cabecalho = new JLabel("Sistema de Chamados");
-        cabecalho.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 18));
-        JButton sair = new JButton("Sair");
-        sair.addActionListener(e -> {
-            context.getBean(LoginView.class).setVisible(true);
-            dispose();
-        });
-        btnUsuarios.addActionListener(e -> context.getBean(TelaListagemUsuario.class).setVisible(true));
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        lblCabecalho = new javax.swing.JLabel();
+        lblTitulo = new javax.swing.JLabel();
+        campoTitulo = new javax.swing.JTextField();
+        lblDescricao = new javax.swing.JLabel();
+        scrollDescricao = new javax.swing.JScrollPane();
+        campoDescricao = new javax.swing.JTextArea();
+        lblStatus = new javax.swing.JLabel();
+        comboStatus = new javax.swing.JComboBox<>();
+        lblObservacao = new javax.swing.JLabel();
+        scrollObservacao = new javax.swing.JScrollPane();
+        campoObservacao = new javax.swing.JTextArea();
+        lblLista = new javax.swing.JLabel();
+        scrollTabela = new javax.swing.JScrollPane();
+        tabelaChamados = new javax.swing.JTable();
+        btnUsuarios = new javax.swing.JButton();
+        btnSair = new javax.swing.JButton();
+        btnAbrir = new javax.swing.JButton();
+        btnAtualizar = new javax.swing.JButton();
+        btnSalvar = new javax.swing.JButton();
+        btnVerObservacoes = new javax.swing.JButton();
 
-        JPanel topo = new JPanel(new BorderLayout());
-        topo.setBorder(BorderFactory.createEmptyBorder(12, 18, 6, 18));
-        topo.add(cabecalho, BorderLayout.WEST);
-        JPanel acoesTopo = new JPanel();
-        acoesTopo.add(btnUsuarios);
-        acoesTopo.add(sair);
-        topo.add(acoesTopo, BorderLayout.EAST);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Gestão de Chamados");
 
-        abas = new JTabbedPane();
-        painelAbertura = montarAbertura();
-        painelFila = montarFila();
-        abas.addTab("Abrir chamado", painelAbertura);
-        abas.addTab("Meus chamados", painelFila);
-
-        getContentPane().setLayout(new BorderLayout());
-        getContentPane().add(topo, BorderLayout.NORTH);
-        getContentPane().add(abas, BorderLayout.CENTER);
-    }
-
-    private JPanel montarAbertura() {
-        JPanel painel = new JPanel(new BorderLayout(8, 8));
-        painel.setBorder(BorderFactory.createEmptyBorder(22, 28, 22, 28));
-        JPanel campos = new JPanel();
-        campos.setLayout(new BoxLayout(campos, BoxLayout.Y_AXIS));
-        descricao.setLineWrap(true);
-        descricao.setWrapStyleWord(true);
-        campos.add(new JLabel("Título:"));
-        campos.add(titulo);
-        campos.add(Box.createVerticalStrut(12));
-        campos.add(new JLabel("Descrição do problema:"));
-        JScrollPane rolagemDescricao = new JScrollPane(descricao);
-        rolagemDescricao.setPreferredSize(new Dimension(600, 240));
-        campos.add(rolagemDescricao);
-        painel.add(campos, BorderLayout.CENTER);
-
-        JButton abrir = new JButton("Abrir chamado");
-        abrir.addActionListener(e -> abrirChamado());
-        painel.add(abrir, BorderLayout.SOUTH);
-        return painel;
-    }
-
-    private JPanel montarFila() {
-        JPanel painel = new JPanel(new BorderLayout(8, 8));
-        painel.setBorder(BorderFactory.createEmptyBorder(14, 18, 14, 18));
-        tabela.setModel(new DefaultTableModel(new Object[][]{}, new String[]{
-            "ID", "Título", "Setor", "Solicitante", "Status"
-        }) {
+        lblCabecalho.setFont(new java.awt.Font("Segoe UI", 1, 18));
+        lblCabecalho.setText("Sistema de Chamados");
+        lblTitulo.setText("Título:");
+        lblDescricao.setText("Descrição do problema:");
+        campoDescricao.setColumns(20);
+        campoDescricao.setRows(4);
+        campoDescricao.setLineWrap(true);
+        campoDescricao.setWrapStyleWord(true);
+        scrollDescricao.setViewportView(campoDescricao);
+        lblStatus.setText("Novo status:");
+        comboStatus.setModel(new DefaultComboBoxModel<>());
+        lblObservacao.setText("Observação:");
+        campoObservacao.setColumns(20);
+        campoObservacao.setRows(3);
+        campoObservacao.setLineWrap(true);
+        campoObservacao.setWrapStyleWord(true);
+        scrollObservacao.setViewportView(campoObservacao);
+        lblLista.setText("Chamados:");
+        tabelaChamados.setModel(new DefaultTableModel(
+            new Object [][] {},
+            new String [] {"ID", "Título", "Setor", "Solicitante", "Status"}
+        ) {
             @Override
             public boolean isCellEditable(int row, int column) { return false; }
         });
-        tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tabela.getColumnModel().getColumn(0).setMinWidth(0);
-        tabela.getColumnModel().getColumn(0).setMaxWidth(0);
-        tabela.getColumnModel().getColumn(0).setPreferredWidth(0);
-        tabela.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) ajustarStatusDisponivel();
+        tabelaChamados.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrollTabela.setViewportView(tabelaChamados);
+        btnUsuarios.setText("Gerenciar usuários");
+        btnUsuarios.addActionListener(evt -> btnUsuariosActionPerformed(evt));
+        btnSair.setText("Sair");
+        btnSair.addActionListener(evt -> btnSairActionPerformed(evt));
+        btnAbrir.setText("Abrir chamado");
+        btnAbrir.addActionListener(evt -> btnAbrirActionPerformed(evt));
+        btnAtualizar.setText("Atualizar lista");
+        btnAtualizar.addActionListener(evt -> btnAtualizarActionPerformed(evt));
+        btnSalvar.setText("Salvar atualização");
+        btnSalvar.addActionListener(evt -> btnSalvarActionPerformed(evt));
+        btnVerObservacoes.setText("Ver observações");
+        btnVerObservacoes.addActionListener(evt -> btnVerObservacoesActionPerformed(evt));
+        tabelaChamados.getSelectionModel().addListSelectionListener(evt -> {
+            if (!evt.getValueIsAdjusting()) ajustarStatusDisponivel();
         });
 
-        painelAtendimento = new JPanel(new GridLayout(0, 2, 8, 6));
-        painelAtendimento.setBorder(BorderFactory.createTitledBorder("Atendimento"));
-        painelAtendimento.add(new JLabel("Novo status:"));
-        painelAtendimento.add(status);
-        painelAtendimento.add(new JLabel("Observação:"));
-        observacao.setLineWrap(true);
-        observacao.setWrapStyleWord(true);
-        painelAtendimento.add(new JScrollPane(observacao));
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup().addGap(24)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup().addComponent(lblCabecalho).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(btnUsuarios).addGap(8).addComponent(btnSair))
+                    .addComponent(lblTitulo)
+                    .addComponent(campoTitulo)
+                    .addComponent(lblDescricao)
+                    .addComponent(scrollDescricao, javax.swing.GroupLayout.DEFAULT_SIZE, 820, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup().addComponent(lblStatus).addGap(12).addComponent(comboStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblObservacao)
+                    .addComponent(scrollObservacao, javax.swing.GroupLayout.DEFAULT_SIZE, 820, Short.MAX_VALUE)
+                    .addComponent(lblLista)
+                    .addComponent(scrollTabela, javax.swing.GroupLayout.DEFAULT_SIZE, 820, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup().addComponent(btnAbrir).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(btnAtualizar).addGap(8).addComponent(btnSalvar).addGap(8).addComponent(btnVerObservacoes)))
+                .addGap(24)));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup().addGap(18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(lblCabecalho).addComponent(btnUsuarios).addComponent(btnSair))
+                .addGap(14).addComponent(lblTitulo)
+                .addGap(4).addComponent(campoTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8).addComponent(lblDescricao)
+                .addGap(4).addComponent(scrollDescricao, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(lblStatus).addComponent(comboStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(8).addComponent(lblObservacao)
+                .addGap(4).addComponent(scrollObservacao, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8).addComponent(lblLista)
+                .addGap(4).addComponent(scrollTabela, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
+                .addGap(10).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(btnAbrir).addComponent(btnAtualizar).addComponent(btnSalvar).addComponent(btnVerObservacoes))
+                .addGap(18)));
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
 
-        JButton salvar = new JButton("Salvar atualização");
-        salvar.addActionListener(e -> salvarAtualizacao());
-        JButton verObservacoes = new JButton("Ver observações");
-        verObservacoes.addActionListener(e -> carregarObservacoes());
-        painelAtendimento.add(new JLabel());
-        JPanel botoes = new JPanel();
-        botoes.add(salvar);
-        botoes.add(verObservacoes);
-        painelAtendimento.add(botoes);
+    private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {
+        context.getBean(TelaListagemUsuario.class).setVisible(true);
+    }
 
-        JButton atualizar = new JButton("Atualizar lista");
-        atualizar.addActionListener(e -> atualizarFila());
-        JPanel topoFila = new JPanel(new BorderLayout());
-        topoFila.add(tituloFila, BorderLayout.WEST);
-        topoFila.add(atualizar, BorderLayout.EAST);
-        painel.add(topoFila, BorderLayout.NORTH);
-        painel.add(new JScrollPane(tabela), BorderLayout.CENTER);
-        painel.add(painelAtendimento, BorderLayout.SOUTH);
-        return painel;
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {
+        context.getBean(LoginView.class).setVisible(true);
+        dispose();
+    }
+
+    private void btnAbrirActionPerformed(java.awt.event.ActionEvent evt) {
+        abrirChamado();
+    }
+
+    private void btnAtualizarActionPerformed(java.awt.event.ActionEvent evt) {
+        atualizarFila();
+    }
+
+    private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {
+        salvarAtualizacao();
+    }
+
+    private void btnVerObservacoesActionPerformed(java.awt.event.ActionEvent evt) {
+        carregarObservacoes();
     }
 
     public void configurarUsuario(Usuario usuario) {
         usuarioLogado = usuario;
-        String perfil = perfilAtual();
-        boolean solicitante = perfil.equals("SOLICITANTE");
-        btnUsuarios.setVisible(perfil.equals("ADMINISTRADOR"));
-        tituloFila.setText(solicitante ? "Meus chamados" : "Fila de atendimento");
-        ajustarAbas(solicitante);
+        boolean solicitante = perfilAtual().equals("SOLICITANTE");
+        lblTitulo.setVisible(solicitante);
+        campoTitulo.setVisible(solicitante);
+        lblDescricao.setVisible(solicitante);
+        scrollDescricao.setVisible(solicitante);
+        btnAbrir.setVisible(solicitante);
+        lblStatus.setVisible(!solicitante);
+        comboStatus.setVisible(!solicitante);
+        lblObservacao.setVisible(!solicitante);
+        scrollObservacao.setVisible(!solicitante);
+        btnSalvar.setVisible(!solicitante);
+        btnVerObservacoes.setVisible(!solicitante);
+        btnUsuarios.setVisible(perfilAtual().equals("ADMINISTRADOR"));
+        lblLista.setText(solicitante ? "Meus chamados:" : "Fila de atendimento:");
+        tabelaChamados.getColumnModel().getColumn(0).setMinWidth(0);
+        tabelaChamados.getColumnModel().getColumn(0).setMaxWidth(0);
+        tabelaChamados.getColumnModel().getColumn(0).setPreferredWidth(0);
         atualizarFila();
-    }
-
-    private void ajustarAbas(boolean solicitante) {
-        abas.removeAll();
-        if (solicitante) {
-            abas.addTab("Abrir chamado", painelAbertura);
-            abas.addTab("Meus chamados", painelFila);
-            painelAtendimento.setVisible(false);
-        } else {
-            abas.addTab("Fila de atendimento", painelFila);
-            painelAtendimento.setVisible(true);
-        }
     }
 
     private String perfilAtual() {
@@ -187,9 +187,9 @@ public class TelaGestaoChamados extends JFrame {
 
     private void abrirChamado() {
         try {
-            controller.abrir(usuarioLogado.getId(), titulo.getText(), descricao.getText());
-            titulo.setText("");
-            descricao.setText("");
+            controller.abrir(usuarioLogado.getId(), campoTitulo.getText(), campoDescricao.getText());
+            campoTitulo.setText("");
+            campoDescricao.setText("");
             atualizarFila();
             JOptionPane.showMessageDialog(this, "Chamado aberto com sucesso.");
         } catch (RuntimeException erro) {
@@ -200,16 +200,15 @@ public class TelaGestaoChamados extends JFrame {
     private void atualizarFila() {
         if (usuarioLogado == null) return;
         try {
-            DefaultTableModel modelo = (DefaultTableModel) tabela.getModel();
+            DefaultTableModel modelo = (DefaultTableModel) tabelaChamados.getModel();
             modelo.setRowCount(0);
             java.util.List<Chamado> lista = perfilAtual().equals("SOLICITANTE")
                     ? controller.listarDoSolicitante(usuarioLogado.getId())
                     : controller.listar();
             for (Chamado chamado : lista) {
-                modelo.addRow(new Object[]{
-                    chamado.getId(), chamado.getTitulo(), chamado.getSetor().getNome(),
-                    chamado.getSolicitante().getNome(), chamado.getStatus().getNome()
-                });
+                modelo.addRow(new Object[]{chamado.getId(), chamado.getTitulo(),
+                    chamado.getSetor().getNome(), chamado.getSolicitante().getNome(),
+                    chamado.getStatus().getNome()});
             }
         } catch (RuntimeException erro) {
             mostrarErro(erro);
@@ -217,30 +216,26 @@ public class TelaGestaoChamados extends JFrame {
     }
 
     private void ajustarStatusDisponivel() {
-        status.setModel(new DefaultComboBoxModel<>());
+        comboStatus.setModel(new DefaultComboBoxModel<>());
         if (usuarioLogado == null || perfilAtual().equals("SOLICITANTE")) return;
-        int linha = tabela.getSelectedRow();
+        int linha = tabelaChamados.getSelectedRow();
         if (linha < 0) return;
-        String atual = String.valueOf(tabela.getValueAt(linha, 4));
-        if (atual.equals("ABERTO")) status.addItem("EM_ANDAMENTO");
-        if (atual.equals("EM_ANDAMENTO")) status.addItem("RESOLVIDO");
+        String atual = String.valueOf(tabelaChamados.getValueAt(linha, 4));
+        if (atual.equals("ABERTO")) comboStatus.addItem("EM_ANDAMENTO");
+        if (atual.equals("EM_ANDAMENTO")) comboStatus.addItem("RESOLVIDO");
     }
 
     private void salvarAtualizacao() {
         try {
             Long chamadoId = idChamado();
-            String novoStatus = (String) status.getSelectedItem();
-            String texto = observacao.getText();
+            String novoStatus = (String) comboStatus.getSelectedItem();
+            String texto = campoObservacao.getText();
             if (novoStatus == null && texto.isBlank()) {
                 throw new IllegalArgumentException("Escolha um status ou escreva uma observação.");
             }
-            if (novoStatus != null) {
-                controller.atualizarStatus(chamadoId, usuarioLogado.getId(), novoStatus);
-            }
-            if (!texto.isBlank()) {
-                controller.adicionarObservacao(chamadoId, usuarioLogado.getId(), texto);
-            }
-            observacao.setText("");
+            if (novoStatus != null) controller.atualizarStatus(chamadoId, usuarioLogado.getId(), novoStatus);
+            if (!texto.isBlank()) controller.adicionarObservacao(chamadoId, usuarioLogado.getId(), texto);
+            campoObservacao.setText("");
             atualizarFila();
         } catch (RuntimeException erro) {
             mostrarErro(erro);
@@ -266,13 +261,36 @@ public class TelaGestaoChamados extends JFrame {
     }
 
     private Long idChamado() {
-        int linha = tabela.getSelectedRow();
-        if (linha < 0) throw new IllegalArgumentException("Selecione um chamado na fila.");
-        return ((Number) tabela.getValueAt(linha, 0)).longValue();
+        int linha = tabelaChamados.getSelectedRow();
+        if (linha < 0) throw new IllegalArgumentException("Selecione um chamado na lista.");
+        return ((Number) tabelaChamados.getValueAt(linha, 0)).longValue();
     }
 
     private void mostrarErro(RuntimeException erro) {
         log.warn("Operação de chamado não concluída: {}", erro.getMessage());
         JOptionPane.showMessageDialog(this, erro.getMessage(), "Chamados", JOptionPane.ERROR_MESSAGE);
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAbrir;
+    private javax.swing.JButton btnAtualizar;
+    private javax.swing.JButton btnSair;
+    private javax.swing.JButton btnSalvar;
+    private javax.swing.JButton btnUsuarios;
+    private javax.swing.JButton btnVerObservacoes;
+    private javax.swing.JTextArea campoDescricao;
+    private javax.swing.JTextField campoTitulo;
+    private javax.swing.JTextArea campoObservacao;
+    private javax.swing.JComboBox<String> comboStatus;
+    private javax.swing.JLabel lblCabecalho;
+    private javax.swing.JLabel lblDescricao;
+    private javax.swing.JLabel lblLista;
+    private javax.swing.JLabel lblObservacao;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JScrollPane scrollDescricao;
+    private javax.swing.JScrollPane scrollObservacao;
+    private javax.swing.JScrollPane scrollTabela;
+    private javax.swing.JTable tabelaChamados;
+    // End of variables declaration//GEN-END:variables
 }
