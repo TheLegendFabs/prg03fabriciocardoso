@@ -43,27 +43,6 @@ public class UsuarioService implements UsuarioIService {
         return usuario;
     }
 
-    public boolean existeAdministrador() {
-        return repository.existsByPerfilAtivoNomeIgnoreCase("ADMINISTRADOR");
-    }
-
-    @Transactional
-    public void criarPrimeiroAdministrador(Usuario usuario, String confirmacao) {
-        if (existeAdministrador()) {
-            throw new IllegalArgumentException("O administrador inicial já foi cadastrado.");
-        }
-        RegrasUsuario.validar(usuario, confirmacao);
-        if (repository.existsByLogin(usuario.getLogin())) {
-            throw new IllegalArgumentException("Já existe um usuário com esse login.");
-        }
-        Perfil perfil = perfilRepository.findByNomeContainingIgnoreCaseOrderByNomeAscIdAsc("ADMINISTRADOR")
-                .stream().findFirst().orElseThrow(() -> new IllegalStateException("Perfil administrador não cadastrado."));
-        usuario.setStatus(Status.ATIVO);
-        usuario.setPerfilAtivo(perfil);
-        usuario.adicionarPerfil(perfil);
-        usuario.protegerSenha();
-        repository.saveAndFlush(usuario);
-    }
     public List<Setor> listarSetores() {
         return setorRepository.findByAtivoTrueOrderByNome();
     }
@@ -134,6 +113,14 @@ public class UsuarioService implements UsuarioIService {
 
     public void save(Usuario usuario, String confirmacao) {
         RegrasUsuario.validar(usuario, confirmacao);
+        if (usuario.getId() == null) {
+            Perfil perfil = perfilRepository.findByNomeContainingIgnoreCaseOrderByNomeAscIdAsc("SOLICITANTE")
+                    .stream().filter(item -> "SOLICITANTE".equalsIgnoreCase(item.getNome()))
+                    .findFirst().orElseThrow(() -> new IllegalStateException("Perfil solicitante não cadastrado."));
+            usuario.setStatus(Status.ATIVO);
+            usuario.setPerfilAtivo(perfil);
+            usuario.adicionarPerfil(perfil);
+        }
         try {
             if (repository.existsByLogin(usuario.getLogin())) {
                 log.warn("Cadastro recusado: login já utilizado.");

@@ -14,7 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-/**
+    /**
  *
  * @author Alfa
  */
@@ -99,16 +99,7 @@ public class LoginView extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(51, 51, 51));
         jLabel4.setText("Sistema de Chamados");
 
-        jLabel5.setBackground(new java.awt.Color(102, 102, 102));
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(51, 51, 51));
-        jLabel5.setText("<html><center>Primeiro acesso?<br><font color='blue'><u>Cadastrar administrador</u></font></center></html>");
-        jLabel5.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jLabel5MouseClicked(evt);
-            }
-        });
-
+        jLabel5.setVisible(false);
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -188,40 +179,6 @@ public class LoginView extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, erro.getMessage(), "Acesso não autorizado", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnEnterActionPerformed
-
-    private void jLabel5MouseClicked(java.awt.event.MouseEvent evt) {
-        if (controller.existeAdministrador()) {
-            JOptionPane.showMessageDialog(this, "O administrador já foi cadastrado. Entre com sua conta.");
-            return;
-        }
-
-        JTextField nome = new JTextField();
-        JTextField cpf = new JTextField();
-        JTextField login = new JTextField();
-        JPasswordField senha = new JPasswordField();
-        JPasswordField confirmar = new JPasswordField();
-        JPanel painel = new JPanel(new java.awt.GridLayout(0, 2, 8, 8));
-        painel.add(new JLabel("Nome:")); painel.add(nome);
-        painel.add(new JLabel("CPF:")); painel.add(cpf);
-        painel.add(new JLabel("Login:")); painel.add(login);
-        painel.add(new JLabel("Senha (mínimo 6 caracteres):")); painel.add(senha);
-        painel.add(new JLabel("Confirmar senha:")); painel.add(confirmar);
-
-        int opcao = JOptionPane.showConfirmDialog(this, painel, "Primeiro acesso", JOptionPane.OK_CANCEL_OPTION);
-        if (opcao != JOptionPane.OK_OPTION) return;
-        try {
-            Usuario administrador = new Usuario();
-            administrador.setNome(nome.getText().trim());
-            administrador.setCpf(cpf.getText().trim());
-            administrador.setLogin(login.getText().trim());
-            administrador.setSenha(new String(senha.getPassword()));
-            controller.criarPrimeiroAdministrador(administrador, new String(confirmar.getPassword()));
-            JOptionPane.showMessageDialog(this, "Administrador cadastrado. Agora faça login.");
-        } catch (IllegalArgumentException erro) {
-            JOptionPane.showMessageDialog(this, erro.getMessage(), "Cadastro não concluído", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_jLabel5MouseClicked
-
     /**
      * @param args the command line arguments
      */

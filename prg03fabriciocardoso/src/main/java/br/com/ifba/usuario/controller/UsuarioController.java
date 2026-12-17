@@ -21,8 +21,6 @@ public class UsuarioController implements UsuarioIController {
     public List<br.com.ifba.usuario.entity.Perfil> listarPerfis() { return service.listarPerfis(); }
     public void atualizarAcesso(Long usuarioId, Long setorId, Long perfilId) { service.atualizarAcesso(usuarioId, setorId, perfilId); }
     public Usuario autenticar(String login, String senha) { return service.autenticar(login, senha); }
-    public boolean existeAdministrador() { return service.existeAdministrador(); }
-    public void criarPrimeiroAdministrador(Usuario usuario, String confirmacao) { service.criarPrimeiroAdministrador(usuario, confirmacao); }
     public void save(Usuario objeto, String confirmacao) { service.save(objeto, confirmacao); }
     public void update(Usuario objeto, String confirmacao) { service.update(objeto, confirmacao); }
 }
