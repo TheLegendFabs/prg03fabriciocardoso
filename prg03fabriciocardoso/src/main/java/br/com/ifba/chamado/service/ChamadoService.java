@@ -99,6 +99,13 @@ public class ChamadoService {
         return observacoes.findByChamadoIdOrderByDataRegistroAsc(chamadoId);
     }
 
+    @Transactional(readOnly = true)
+    public String buscarDescricao(Long chamadoId) {
+        return chamados.findById(chamadoId)
+                .orElseThrow(() -> new IllegalArgumentException("Chamado não encontrado."))
+                .getDescricao();
+    }
+
     private StatusChamado buscarStatus(String nome) {
         return statusChamado.findByNome(nome)
                 .orElseThrow(() -> new IllegalStateException("Status não cadastrado."));
