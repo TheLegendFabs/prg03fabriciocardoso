@@ -30,12 +30,8 @@ classDiagram
         +String titulo
         +String descricao
         +LocalDateTime dataAbertura
-        +String parecerTecnico
         +Usuario solicitante
-        +Usuario tecnico
         +Setor setor
-        +CategoriaChamado categoria
-        +PrioridadeChamado prioridade
         +StatusChamado status
     }
     class ObservacaoChamado {
@@ -43,14 +39,6 @@ classDiagram
         +LocalDateTime dataRegistro
         +Chamado chamado
         +Usuario usuario
-    }
-    class CategoriaChamado {
-        +String nome
-        +boolean ativo
-    }
-    class PrioridadeChamado {
-        +String nome
-        +boolean ativo
     }
     class StatusChamado {
         +String nome
@@ -66,8 +54,6 @@ classDiagram
     PersistenceEntity <|-- Setor
     PersistenceEntity <|-- Chamado
     PersistenceEntity <|-- ObservacaoChamado
-    PersistenceEntity <|-- CategoriaChamado
-    PersistenceEntity <|-- PrioridadeChamado
     PersistenceEntity <|-- StatusChamado
     Usuario <|-- Solicitante
     Usuario <|-- Tecnico
@@ -75,10 +61,7 @@ classDiagram
     Usuario "0..*" --> "0..1" Perfil : perfil ativo
     Usuario "0..*" --> "0..1" Setor : setor
     Usuario "0..*" --> "1" Chamado : solicitante
-    Usuario "0..*" --> "0..1" Chamado : técnico
     Setor "1" --> "0..*" Chamado : setor de origem
-    CategoriaChamado "1" --> "0..*" Chamado : categoria
-    PrioridadeChamado "1" --> "0..*" Chamado : prioridade
     StatusChamado "1" --> "0..*" Chamado : status
     Chamado "1" --> "0..*" ObservacaoChamado : observações
     Usuario "1" --> "0..*" ObservacaoChamado : registra
