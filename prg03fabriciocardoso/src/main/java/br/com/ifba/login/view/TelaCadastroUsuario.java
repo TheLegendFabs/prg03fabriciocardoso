@@ -248,15 +248,11 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
 
             javax.swing.JOptionPane.showMessageDialog(null, "Cadastro realizado com sucesso!");
 
-            LoginView telaLogin = new LoginView();
-            telaLogin.setVisible(true);
             this.dispose();
         }
     }//GEN-LAST:event_BtnConfirmarActionPerformed
 
     private void BtnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCancelarActionPerformed
-        LoginView telaLogin = new LoginView();
-        telaLogin.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_BtnCancelarActionPerformed
 

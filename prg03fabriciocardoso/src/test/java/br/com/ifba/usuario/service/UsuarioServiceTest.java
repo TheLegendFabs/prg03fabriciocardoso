@@ -1,12 +1,15 @@
 package br.com.ifba.usuario.service;
 
 import br.com.ifba.usuario.entity.Usuario;
+import br.com.ifba.usuario.repository.PerfilRepository;
+import br.com.ifba.setor.repository.SetorRepository;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
 
 class UsuarioServiceTest {
     private final FakeDao dao = new FakeDao();
-    private final UsuarioService service = new UsuarioService(dao.repository);
+    private final UsuarioService service = new UsuarioService(dao.repository, mock(PerfilRepository.class), mock(SetorRepository.class));
 
     private Usuario usuario() {
         Usuario usuario = new Usuario("Maria", "maria.login", "segura123");

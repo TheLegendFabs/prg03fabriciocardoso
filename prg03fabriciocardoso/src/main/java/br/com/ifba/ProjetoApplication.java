@@ -1,6 +1,6 @@
 package br.com.ifba;
 
-import br.com.ifba.usuario.view.TelaListagemUsuario;
+import br.com.ifba.login.view.LoginView;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
@@ -15,9 +15,9 @@ public class ProjetoApplication {
                     new SpringApplicationBuilder(ProjetoApplication.class)
                             .headless(false)
                             .run(args);
-            TelaListagemUsuario tela = context.getBean(TelaListagemUsuario.class);
+            LoginView tela = context.getBean(LoginView.class);
             tela.setVisible(true);
-            log.info("Tela de usuários aberta.");
+            log.info("Tela de login aberta.");
         });
     }
 }
