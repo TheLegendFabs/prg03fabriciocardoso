@@ -17,6 +17,7 @@ public class ChamadoController {
     public List<Chamado> listarDoSolicitante(Long id) { return service.listarDoSolicitante(id); }
     public List<Setor> listarSetores() { return service.listarSetores(); }
     public List<ObservacaoChamado> listarObservacoes(Long id) { return service.listarObservacoes(id); }
+    public String buscarDescricao(Long id) { return service.buscarDescricao(id); }
     public Chamado abrir(Long solicitante, String titulo, String descricao) {
         return service.abrir(solicitante, titulo, descricao);
     }

@@ -244,17 +244,23 @@ public class TelaGestaoChamados extends javax.swing.JFrame {
 
     private void carregarObservacoes() {
         try {
-            java.util.List<ObservacaoChamado> itens = controller.listarObservacoes(idChamado());
-            StringBuilder texto = new StringBuilder();
+            Long chamadoId = idChamado();
+            java.util.List<ObservacaoChamado> itens = controller.listarObservacoes(chamadoId);
+            StringBuilder texto = new StringBuilder("Descrição do solicitante:")
+                    .append(System.lineSeparator())
+                    .append(controller.buscarDescricao(chamadoId))
+                    .append(System.lineSeparator()).append(System.lineSeparator())
+                    .append("Observações do atendimento:")
+                    .append(System.lineSeparator());
             DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+            if (itens.isEmpty()) texto.append("Nenhuma observação adicional.");
             for (ObservacaoChamado item : itens) {
                 texto.append(item.getDataRegistro().format(formato)).append(" - ")
                         .append(item.getUsuario().getNome()).append(": ")
                         .append(item.getTexto()).append(System.lineSeparator());
             }
             JOptionPane.showMessageDialog(this,
-                    texto.isEmpty() ? "Ainda não há observações." : texto.toString(),
-                    "Observações do chamado", JOptionPane.INFORMATION_MESSAGE);
+                    texto.toString(), "Detalhes do chamado", JOptionPane.INFORMATION_MESSAGE);
         } catch (RuntimeException erro) {
             mostrarErro(erro);
         }
