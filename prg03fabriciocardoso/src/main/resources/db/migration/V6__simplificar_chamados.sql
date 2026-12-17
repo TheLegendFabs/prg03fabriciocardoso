@@ -1,0 +1,2 @@
+ALTER TABLE chamados ALTER COLUMN categoria_id DROP NOT NULL;
+ALTER TABLE chamados ALTER COLUMN prioridade_id DROP NOT NULL;

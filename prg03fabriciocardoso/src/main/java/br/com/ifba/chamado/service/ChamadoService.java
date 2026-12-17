@@ -1,7 +1,11 @@
 package br.com.ifba.chamado.service;
 
-import br.com.ifba.chamado.entity.*;
-import br.com.ifba.chamado.repository.*;
+import br.com.ifba.chamado.entity.Chamado;
+import br.com.ifba.chamado.entity.ObservacaoChamado;
+import br.com.ifba.chamado.entity.StatusChamado;
+import br.com.ifba.chamado.repository.ChamadoRepository;
+import br.com.ifba.chamado.repository.ObservacaoChamadoRepository;
+import br.com.ifba.chamado.repository.StatusChamadoRepository;
 import br.com.ifba.setor.entity.Setor;
 import br.com.ifba.setor.repository.SetorRepository;
 import br.com.ifba.usuario.entity.Status;
@@ -19,8 +23,6 @@ public class ChamadoService {
     private final ObservacaoChamadoRepository observacoes;
     private final UsuarioRepository usuarios;
     private final SetorRepository setores;
-    private final CategoriaChamadoRepository categorias;
-    private final PrioridadeChamadoRepository prioridades;
     private final StatusChamadoRepository statusChamado;
 
     @Transactional(readOnly = true)
@@ -34,22 +36,12 @@ public class ChamadoService {
     }
 
     @Transactional(readOnly = true)
-    public List<Usuario> listarUsuariosAtivos() {
-        return usuarios.buscarPorStatusENome(Status.ATIVO, "");
+    public List<Setor> listarSetores() {
+        return setores.findByAtivoTrueOrderByNome();
     }
 
-    @Transactional(readOnly = true)
-    public List<Setor> listarSetores() { return setores.findByAtivoTrueOrderByNome(); }
-
-    @Transactional(readOnly = true)
-    public List<CategoriaChamado> listarCategorias() { return categorias.findByAtivoTrueOrderByNome(); }
-
-    @Transactional(readOnly = true)
-    public List<PrioridadeChamado> listarPrioridades() { return prioridades.findByAtivoTrueOrderById(); }
-
     @Transactional
-    public Chamado abrir(Long solicitanteId, Long categoriaId, Long prioridadeId,
-                         String titulo, String descricao) {
+    public Chamado abrir(Long solicitanteId, String titulo, String descricao) {
         if (titulo == null || titulo.isBlank() || titulo.length() > 120) {
             throw new IllegalArgumentException("Informe um título com até 120 caracteres.");
         }
@@ -57,44 +49,35 @@ public class ChamadoService {
             throw new IllegalArgumentException("Informe a descrição do problema.");
         }
 
-        Chamado chamado = new Chamado();
         Usuario solicitante = usuarioAtivo(solicitanteId);
         exigirPerfil(solicitante, "SOLICITANTE");
-        chamado.setSolicitante(solicitante);
         if (solicitante.getSetor() == null) {
             throw new IllegalArgumentException("Peça ao administrador para vincular um setor ao seu usuário.");
         }
+
+        Chamado chamado = new Chamado();
+        chamado.setSolicitante(solicitante);
         chamado.setSetor(solicitante.getSetor());
-        chamado.setCategoria(categorias.findById(categoriaId).orElseThrow(() -> new IllegalArgumentException("Selecione uma categoria.")));
-        chamado.setPrioridade(prioridades.findById(prioridadeId).orElseThrow(() -> new IllegalArgumentException("Selecione a prioridade.")));
-        chamado.setStatus(statusChamado.findByNome("ABERTO").orElseThrow(() -> new IllegalStateException("Status inicial não cadastrado.")));
+        chamado.setStatus(buscarStatus("ABERTO"));
         chamado.setTitulo(titulo.trim());
         chamado.setDescricao(descricao.trim());
         return chamados.save(chamado);
     }
 
     @Transactional
-    public void atualizarStatus(Long chamadoId, Long usuarioId, String novoStatus, String parecer) {
-        Chamado chamado = chamados.findById(chamadoId).orElseThrow(() -> new IllegalArgumentException("Chamado não encontrado."));
+    public void atualizarStatus(Long chamadoId, Long usuarioId, String novoStatus) {
+        Chamado chamado = chamados.findById(chamadoId)
+                .orElseThrow(() -> new IllegalArgumentException("Chamado não encontrado."));
         Usuario tecnico = usuarioAtivo(usuarioId);
         exigirPerfil(tecnico, "TECNICO", "ADMINISTRADOR");
-        String atual = chamado.getStatus().getNome();
 
-        boolean transicaoValida =
-                atual.equals("ABERTO") && novoStatus.equals("EM_ANDAMENTO")
-                || atual.equals("EM_ANDAMENTO") && novoStatus.equals("RESOLVIDO")
-                || atual.equals("RESOLVIDO") && novoStatus.equals("FECHADO");
+        String atual = chamado.getStatus().getNome();
+        boolean transicaoValida = atual.equals("ABERTO") && novoStatus.equals("EM_ANDAMENTO")
+                || atual.equals("EM_ANDAMENTO") && novoStatus.equals("RESOLVIDO");
         if (!transicaoValida) {
             throw new IllegalArgumentException("Essa mudança de status não é permitida.");
         }
-        if (novoStatus.equals("RESOLVIDO") && (parecer == null || parecer.trim().length() < 10)) {
-            throw new IllegalArgumentException("O parecer da solução deve ter pelo menos 10 caracteres.");
-        }
-
-        chamado.setTecnico(tecnico);
-        if (novoStatus.equals("RESOLVIDO")) chamado.setParecerTecnico(parecer.trim());
-        chamado.setStatus(statusChamado.findByNome(novoStatus)
-                .orElseThrow(() -> new IllegalStateException("Status não cadastrado.")));
+        chamado.setStatus(buscarStatus(novoStatus));
         chamados.save(chamado);
     }
 
@@ -116,6 +99,11 @@ public class ChamadoService {
         return observacoes.findByChamadoIdOrderByDataRegistroAsc(chamadoId);
     }
 
+    private StatusChamado buscarStatus(String nome) {
+        return statusChamado.findByNome(nome)
+                .orElseThrow(() -> new IllegalStateException("Status não cadastrado."));
+    }
+
     private void exigirPerfil(Usuario usuario, String... permitidos) {
         String perfil = usuario.getPerfilAtivo() == null ? "" : usuario.getPerfilAtivo().getNome();
         for (String permitido : permitidos) {
@@ -123,6 +111,7 @@ public class ChamadoService {
         }
         throw new IllegalArgumentException("Seu perfil não permite essa ação.");
     }
+
     private Usuario usuarioAtivo(Long id) {
         Usuario usuario = usuarios.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Selecione um usuário."));
