@@ -18,7 +18,7 @@ class SenhaProtegidaTest {
     @Test
     void cadastroGravaHashComSaltDiferenteParaCadaUsuario() {
         FakeDao dao = new FakeDao();
-        UsuarioService service = new UsuarioService(dao.repository, mock(PerfilRepository.class), mock(SetorRepository.class));
+        UsuarioService service = new UsuarioService(dao.repository, dao.perfilRepository, mock(SetorRepository.class));
         Usuario primeiro = usuario("maria"), segundo = usuario("outra.maria");
         service.save(primeiro, "segura123");
         service.save(segundo, "segura123");
@@ -32,7 +32,7 @@ class SenhaProtegidaTest {
     @Test
     void novaSenhaSubstituiAAnteriorSemGravarTextoPuro() {
         FakeDao dao = new FakeDao();
-        UsuarioService service = new UsuarioService(dao.repository, mock(PerfilRepository.class), mock(SetorRepository.class));
+        UsuarioService service = new UsuarioService(dao.repository, dao.perfilRepository, mock(SetorRepository.class));
         Usuario original = usuario("maria");
         service.save(original, "segura123");
         String hashAnterior = original.getSenha();
